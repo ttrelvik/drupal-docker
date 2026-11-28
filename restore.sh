@@ -1,8 +1,8 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
 # --- ARGUMENT PARSING ---
-if [ -z "$1" ]; then
+if [ -z "${1:-}" ]; then
   echo "Usage: ./restore.sh <stack_name> [path_to_backup_file]"
   echo "Examples:"
   echo "  ./restore.sh drupal-dev"
@@ -11,7 +11,7 @@ if [ -z "$1" ]; then
 fi
 
 STACK_NAME="$1"
-MANUAL_BACKUP_PATH="$2"
+MANUAL_BACKUP_PATH="${2:-}"
 
 # --- CONFIGURATION ---
 CONTAINER_FILTER="^${STACK_NAME}_drupal"
@@ -25,13 +25,11 @@ if [ -n "$MANUAL_BACKUP_PATH" ]; then
   BACKUP_PATH="$MANUAL_BACKUP_PATH"
 else
   # Find the most recent backup directory
-  LATEST_BACKUP_DIR=$(ls -td "$BACKUP_DIR_BASE"/*/ 2>/dev/null | head -n 1)
+  LATEST_BACKUP_DIR=$(find "$BACKUP_DIR_BASE" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' 2>/dev/null | sort -nr | awk 'NR==1 { print $2 }')
   if [ -z "$LATEST_BACKUP_DIR" ]; then
     echo "Error: No backups found in $BACKUP_DIR_BASE"
     exit 1
   fi
-  # Remove trailing slash provided by ls -d */
-  LATEST_BACKUP_DIR=${LATEST_BACKUP_DIR%/}
   BACKUP_PATH="$LATEST_BACKUP_DIR/$BACKUP_FILENAME"
   echo "Found latest backup: $BACKUP_PATH"
 fi
@@ -52,8 +50,32 @@ get_container_id() {
   echo "$id"
 }
 
+CONTAINER_ID=$(get_container_id)
+
 run_in_container() {
-  docker exec -i "$(get_container_id)" "$@"
+  docker exec "$CONTAINER_ID" "$@"
+}
+
+cleanup_temp() {
+  docker exec "$CONTAINER_ID" rm -rf "$RESTORE_DEST_IN_CONTAINER" "$EXTRACT_DIR" 2>/dev/null || true
+}
+trap cleanup_temp EXIT
+
+run_psql() {
+  docker exec "$CONTAINER_ID" sh -c '
+    set -eu
+    if [ -n "${POSTGRES_PASSWORD_FILE:-}" ] && [ -f "$POSTGRES_PASSWORD_FILE" ]; then
+      PGPASSWORD=$(tr -d "\r\n" < "$POSTGRES_PASSWORD_FILE")
+    elif [ -n "${DB_PASSWORD:-}" ]; then
+      PGPASSWORD="$DB_PASSWORD"
+    else
+      echo "Error: Neither POSTGRES_PASSWORD_FILE nor DB_PASSWORD is available in the container." >&2
+      exit 1
+    fi
+    export PGPASSWORD
+    exec psql -h "$DB_HOST" -p "${DB_PORT:-5432}" -U "$DB_USER" -d "$DB_NAME" \
+      -v ON_ERROR_STOP=1 -q -o /dev/null "$@"
+  ' _ "$@"
 }
 
 # --- MAIN LOGIC ---
@@ -62,25 +84,34 @@ echo "Starting restore process for stack '$STACK_NAME'..."
 echo "Step 1: Preparing settings.php..."
 run_in_container cp /app/web/sites/default/default.settings.php /app/web/sites/default/settings.php
 run_in_container chmod 664 /app/web/sites/default/settings.php
-HASH_SALT=$(head /dev/urandom | tr -dc A-Za-z0-9 | head -c 55)
-run_in_container sh -c 'cat >> /app/web/sites/default/settings.php' <<EOF
-
-\$settings['hash_salt'] = '$HASH_SALT';
-EOF
+HASH_SALT=$(run_in_container php -r 'echo bin2hex(random_bytes(32));')
+run_in_container sh -c 'printf "\n\$settings['\''hash_salt'\''] = '\''%s'\'';\n" "$1" >> /app/web/sites/default/settings.php' _ "$HASH_SALT"
+run_in_container chown www-data:www-data /app/web/sites/default/settings.php
 
 echo "Step 2: Copying backup archive into the container..."
-# Copy the file from the host to the container
-docker exec -i "$(get_container_id)" sh -c "cat > $RESTORE_DEST_IN_CONTAINER" < "$BACKUP_PATH"
+docker cp "$BACKUP_PATH" "$CONTAINER_ID:$RESTORE_DEST_IN_CONTAINER"
 
 echo "Step 3: Extracting the archive inside the container..."
 run_in_container mkdir -p "$EXTRACT_DIR"
 run_in_container tar -xzf "$RESTORE_DEST_IN_CONTAINER" -C "$EXTRACT_DIR"
 
 echo "Step 4: Restoring the database..."
-run_in_container drush sql:drop -y
+run_in_container drush sql:drop -y --quiet
 echo "Ensuring required PostgreSQL extensions exist..."
-run_in_container drush sql:query "CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_trgm;"
-run_in_container sh -c "drush sql:cli < $EXTRACT_DIR/database/database.sql"
+run_psql -c "CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_trgm;"
+SQL_FILE="$EXTRACT_DIR/database/database.sql"
+run_in_container sh -c '
+  set -eu
+  sql_file="$1"
+  if awk "/^-- Name:/ { exit } /^DROP [A-Z]+ / && !/^DROP [A-Z]+ IF EXISTS / { found=1; exit } END { exit !found }" "$sql_file"; then
+    sed -i -E "1,/^-- Name:/{
+      s/^DROP (INDEX|SEQUENCE|TABLE|FUNCTION|EXTENSION|VIEW|TYPE|DOMAIN|TRIGGER|RULE|POLICY|SCHEMA) (IF EXISTS )?/DROP \1 IF EXISTS /
+      s/^ALTER TABLE (IF EXISTS )?(ONLY )?([^ ]+) DROP CONSTRAINT (IF EXISTS )?/ALTER TABLE IF EXISTS \2\3 DROP CONSTRAINT IF EXISTS /
+      s/^ALTER TABLE (IF EXISTS )?(ONLY )?([^ ]+) ALTER COLUMN (.+) DROP DEFAULT;/ALTER TABLE IF EXISTS \2\3 ALTER COLUMN \4 DROP DEFAULT;/
+    }" "$sql_file"
+  fi
+' _ "$SQL_FILE"
+run_psql -f "$SQL_FILE"
 
 echo "Step 5: Restoring the files..."
 run_in_container rsync -a --delete "$EXTRACT_DIR/files/" /app/web/sites/default/files/
@@ -100,3 +131,4 @@ echo "Clearing caches..."
 run_in_container drush cr
 
 echo "✅ Restore complete!"
+

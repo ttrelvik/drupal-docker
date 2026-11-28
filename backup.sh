@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
 STACK_NAME="${1:-drupal}"
 CONTAINER_FILTER="^${STACK_NAME}_drupal"
@@ -18,12 +18,15 @@ get_container_id() {
   echo "$id"
 }
 
+CONTAINER_ID=$(get_container_id)
+
 run_in_container() {
-  docker exec "$(get_container_id)" "$@"
+  docker exec "$CONTAINER_ID" "$@"
 }
 
 cleanup() {
-  echo "Running cleanup: Disabling maintenance mode..."
+  echo "Running cleanup: Removing temporary files and disabling maintenance mode..."
+  run_in_container rm -f "$BACKUP_DEST_IN_CONTAINER" || true
   run_in_container drush sset system.maintenance_mode 0 -y || echo "Failed to disable maintenance mode."
 }
 
@@ -37,14 +40,14 @@ echo "Enabling maintenance mode..."
 run_in_container drush sset system.maintenance_mode 1 -y
 
 echo "Creating archive dump inside the container..."
-run_in_container drush archive:dump --overwrite --db --files --destination=$BACKUP_DEST_IN_CONTAINER --extra-dump=--no-owner -y
+run_in_container drush archive:dump --overwrite --db --files --destination="$BACKUP_DEST_IN_CONTAINER" --extra-dump="--no-owner --if-exists" -y
 
 echo "Copying archive from container to host..."
 # Create timestamped directory here to ensure it only gets created on successful backup
 BACKUP_DIR="$BACKUP_DIR_BASE/$(date +%Y-%m-%d_%H-%M-%S)"
 mkdir -p "$BACKUP_DIR"
 # Copy the file from the container to the host
-docker exec "$(get_container_id)" cat "$BACKUP_DEST_IN_CONTAINER" > "$BACKUP_DIR/$BACKUP_FILENAME"
+docker cp "$CONTAINER_ID:$BACKUP_DEST_IN_CONTAINER" "$BACKUP_DIR/$BACKUP_FILENAME"
 
 echo "Cleaning up temporary archive file in container..."
 run_in_container rm -f "$BACKUP_DEST_IN_CONTAINER"
