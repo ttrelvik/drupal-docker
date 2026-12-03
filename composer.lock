@@ -2464,17 +2464,17 @@
         },
         {
             "name": "drupal/coffee",
-            "version": "2.0.1",
+            "version": "2.0.2",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/coffee.git",
-                "reference": "2.0.1"
+                "reference": "2.0.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/coffee-2.0.1.zip",
-                "reference": "2.0.1",
-                "shasum": "cc19f67fbf48c5946f8053093e100cbd07e96167"
+                "url": "https://ftp.drupal.org/files/projects/coffee-2.0.2.zip",
+                "reference": "2.0.2",
+                "shasum": "d4319264d380fa7a670c987fede8cea61a287e79"
             },
             "require": {
                 "drupal/core": "^10.2 || ^11.0"
@@ -2482,8 +2482,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.0.1",
-                    "datestamp": "1736247807",
+                    "version": "2.0.2",
+                    "datestamp": "1796233062",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -2527,6 +2527,7 @@
             "description": "Provides an Alfred like search box to navigate within your site.",
             "homepage": "https://drupal.org/project/coffee",
             "keywords": [
+                "Administration tools",
                 "Drupal"
             ],
             "support": {
@@ -2534,7 +2535,7 @@
                 "issues": "https://drupal.org/project/issues/coffee",
                 "irc": "irc://irc.freenode.org/drupal-contribute"
             },
-            "published-time": "2025-01-07T11:03:20+00:00"
+            "published-time": "2026-12-02T12:45:51+00:00"
         },
         {
             "name": "drupal/core",
@@ -3633,29 +3634,29 @@
         },
         {
             "name": "drupal/field_validation",
-            "version": "3.0.0",
+            "version": "3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/field_validation.git",
-                "reference": "3.0.0"
+                "reference": "3.0.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/field_validation-3.0.0.zip",
-                "reference": "3.0.0",
-                "shasum": "01cc1a1221bef003e2709e2ed455a4714d0805c0"
+                "url": "https://ftp.drupal.org/files/projects/field_validation-3.0.1.zip",
+                "reference": "3.0.1",
+                "shasum": "48217ea0a95e207bbd8799723665eddaff2f497e"
             },
             "require": {
-                "drupal/core": "^10.2 || ^11",
-                "php": "^8.0",
-                "symfony/expression-language": "^6.3 || ^7",
-                "symfony/intl": "^6.3 || ^7"
+                "drupal/core": "^10.3 || ^11 || ^12",
+                "php": ">=8.1",
+                "symfony/expression-language": "^6.4 || ^7.3 || ^8",
+                "symfony/intl": "^6.4 || ^7.3 || ^8"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.0.0",
-                    "datestamp": "1790848976",
+                    "version": "3.0.1",
+                    "datestamp": "1796217252",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -3686,10 +3687,14 @@
             ],
             "description": "Field validation allow you add constraint to field by UI.",
             "homepage": "https://drupal.org/project/field_validation",
+            "keywords": [
+                "Content editing experience",
+                "Minimally maintained"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/field_validation"
             },
-            "published-time": "2026-10-01T10:02:35+00:00"
+            "published-time": "2026-12-02T13:13:51+00:00"
         },
         {
             "name": "drupal/field_widget_actions",
@@ -4707,20 +4712,20 @@
         },
         {
             "name": "drupal/metatag",
-            "version": "2.2.7",
+            "version": "2.2.8",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/metatag.git",
-                "reference": "2.2.7"
+                "reference": "2.2.8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/metatag-2.2.7.zip",
-                "reference": "2.2.7",
-                "shasum": "c7516fb9e396af39b4f8b1b962873558552e31d6"
+                "url": "https://ftp.drupal.org/files/projects/metatag-2.2.8.zip",
+                "reference": "2.2.8",
+                "shasum": "2af8768009977bcd028917cbe670188ab9c7af5e"
             },
             "require": {
-                "drupal/core": "^10.3 || ^11",
+                "drupal/core": "^10.3 || ^11 || ^12",
                 "drupal/token": "^1.17"
             },
             "conflict": {
@@ -4744,8 +4749,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.2.7",
-                    "datestamp": "1794448328",
+                    "version": "2.2.8",
+                    "datestamp": "1796125836",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -4782,21 +4787,21 @@
                 "issues": "https://www.drupal.org/project/issues/metatag",
                 "docs": "https://www.drupal.org/docs/8/modules/metatag"
             },
-            "published-time": "2026-11-12T01:51:48+00:00"
+            "published-time": "2026-12-01T11:49:14+00:00"
         },
         {
             "name": "drupal/modeler_api",
-            "version": "1.1.7",
+            "version": "1.1.8",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/modeler_api.git",
-                "reference": "1.1.7"
+                "reference": "1.1.8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/modeler_api-1.1.7.zip",
-                "reference": "1.1.7",
-                "shasum": "e479019d34ec8c61d0b19a5e8d90b75677da753f"
+                "url": "https://ftp.drupal.org/files/projects/modeler_api-1.1.8.zip",
+                "reference": "1.1.8",
+                "shasum": "d4e9bcdb780aad406b885cda790e4dc4417a22d5"
             },
             "require": {
                 "drupal/core": "^11.3 || ^12.0",
@@ -4805,8 +4810,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.1.7",
-                    "datestamp": "1789545358",
+                    "version": "1.1.8",
+                    "datestamp": "1796134604",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -4833,11 +4838,15 @@
             ],
             "description": "Provides an API for modules to use modelers like BPMN.iO",
             "homepage": "https://www.drupal.org/project/modeler_api",
+            "keywords": [
+                "Actively maintained",
+                "Developer tools"
+            ],
             "support": {
                 "source": "https://drupal.org/project/modeler_api",
                 "issues": "https://drupal.org/project/issues/modeler_api"
             },
-            "published-time": "2026-09-16T07:55:38+00:00"
+            "published-time": "2026-12-01T14:16:24+00:00"
         },
         {
             "name": "drupal/nouislider_js",
@@ -5493,30 +5502,30 @@
         },
         {
             "name": "drupal/symfony_mailer_lite",
-            "version": "2.0.4",
+            "version": "2.0.5",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/symfony_mailer_lite.git",
-                "reference": "2.0.4"
+                "reference": "2.0.5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/symfony_mailer_lite-2.0.4.zip",
-                "reference": "2.0.4",
-                "shasum": "933e32f8498bffda95773ecbda130df2c18a2c43"
+                "url": "https://ftp.drupal.org/files/projects/symfony_mailer_lite-2.0.5.zip",
+                "reference": "2.0.5",
+                "shasum": "56cb4992f18d1499239cf3926a78c46224f74094"
             },
             "require": {
-                "drupal/core": "^10.1 || ^11",
+                "drupal/core": "^10.3 || ^11 || ^12",
                 "drupal/mailsystem": "^4.4",
                 "html2text/html2text": "^4.0.1",
-                "symfony/mailer": "^6.4 || ^7.1",
+                "symfony/mailer": "^6.4 || ^7.1 || ^8",
                 "tijsverkoyen/css-to-inline-styles": "^2.2"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.0.4",
-                    "datestamp": "1762365957",
+                    "version": "2.0.5",
+                    "datestamp": "1796132746",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -5542,7 +5551,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/symfony_mailer_lite"
             },
-            "published-time": "2025-11-05T18:05:52+00:00"
+            "published-time": "2026-12-01T13:45:26+00:00"
         },
         {
             "name": "drupal/tagify",
