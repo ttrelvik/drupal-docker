@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "787c435f97d8b85d8f9a32e17aeb683a",
+    "content-hash": "7aa2011ee28e9612e75d6bd86f8150a6",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -2253,27 +2253,27 @@
         },
         {
             "name": "drupal/better_exposed_filters",
-            "version": "7.2.0",
+            "version": "8.0.1",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/better_exposed_filters.git",
-                "reference": "7.2.0"
+                "reference": "8.0.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/better_exposed_filters-7.2.0.zip",
-                "reference": "7.2.0",
-                "shasum": "dcb7b5e560fe578ef041cf7e1f6a691dc4d56575"
+                "url": "https://ftp.drupal.org/files/projects/better_exposed_filters-8.0.1.zip",
+                "reference": "8.0.1",
+                "shasum": "35a3b5e119e53f69fa22b24dcfc6a5c6fb9f66bf"
             },
             "require": {
-                "drupal/core": "^10.3 || ^11 || ^12",
+                "drupal/core": "^11.4 || ^12",
                 "drupal/nouislider_js": "^15.8.1"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "7.2.0",
-                    "datestamp": "1791536367",
+                    "version": "8.0.1",
+                    "datestamp": "1797031035",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -2332,7 +2332,7 @@
                 "source": "https://git.drupalcode.org/project/better_exposed_filters",
                 "issues": "https://www.drupal.org/project/issues/better_exposed_filters"
             },
-            "published-time": "2026-10-09T08:59:07+00:00"
+            "published-time": "2026-12-11T23:16:55+00:00"
         },
         {
             "name": "drupal/bpmn_io",
@@ -3471,21 +3471,20 @@
         },
         {
             "name": "drupal/easy_email",
-            "version": "3.0.10",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/easy_email.git",
-                "reference": "3.0.10"
+                "reference": "4.0.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/easy_email-3.0.10.zip",
-                "reference": "3.0.10",
-                "shasum": "c5911af2a2eb9ca41d50b729cfaa720ea8a441b1"
+                "url": "https://ftp.drupal.org/files/projects/easy_email-4.0.0.zip",
+                "reference": "4.0.0",
+                "shasum": "fbe99d4ec985191debcab5e0f609973dda5a095d"
             },
             "require": {
-                "drupal/core": "^10.3 || ^11",
-                "drupal/jquery_ui_resizable": "^2",
+                "drupal/core": "^10.3 || ^11 || ^12",
                 "drupal/token": "^1.0"
             },
             "require-dev": {
@@ -3499,8 +3498,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.0.10",
-                    "datestamp": "1794855655",
+                    "version": "4.0.0",
+                    "datestamp": "1796666935",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -3535,7 +3534,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/easy_email"
             },
-            "published-time": "2026-11-16T19:00:32+00:00"
+            "published-time": "2026-12-07T18:08:23+00:00"
         },
         {
             "name": "drupal/easy_email_theme",
@@ -5135,20 +5134,20 @@
         },
         {
             "name": "drupal/sam",
-            "version": "1.3.2",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/sam.git",
-                "reference": "1.3.2"
+                "reference": "2.0.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/sam-1.3.2.zip",
-                "reference": "1.3.2",
-                "shasum": "455bbdaa3565842fb848ad5c7c38126cfa5e8e4c"
+                "url": "https://ftp.drupal.org/files/projects/sam-2.0.0.zip",
+                "reference": "2.0.0",
+                "shasum": "835a9f16f645f6d156d41da96f0e52c5d55c48d4"
             },
             "require": {
-                "drupal/core": "^9.2 || ^10 || ^11"
+                "drupal/core": "^11.2 || ^12"
             },
             "require-dev": {
                 "drupal/entity_reference_revisions": "*",
@@ -5157,8 +5156,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.3.2",
-                    "datestamp": "1733343161",
+                    "version": "2.0.0",
+                    "datestamp": "1796049993",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -5193,7 +5192,7 @@
                 "source": "http://cgit.drupalcode.org/sam",
                 "issues": "http://drupal.org/project/issues/sam"
             },
-            "published-time": "2024-12-04T20:12:33+00:00"
+            "published-time": "2026-11-30T14:46:13+00:00"
         },
         {
             "name": "drupal/scheduler",
@@ -5421,30 +5420,31 @@
         },
         {
             "name": "drupal/selective_better_exposed_filters",
-            "version": "3.0.3",
+            "version": "dev-4.0.x",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/selective_better_exposed_filters.git",
-                "reference": "3.0.3"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/selective_better_exposed_filters-3.0.3.zip",
-                "reference": "3.0.3",
-                "shasum": "31890e23361bf22641b2355c78c5e21c02e2e1bc"
+                "reference": "ccf28bdbaaef2ad88cbfb48a2eba26cafe9b1558"
             },
             "require": {
-                "drupal/better_exposed_filters": "^4.0 || ^5.0 || ^6.0 || ^7.0",
-                "drupal/core": "^8 || ^9 || ^10 || ^11"
+                "drupal/better_exposed_filters": "^7.1 || ^8.0",
+                "drupal/core": "^11 || ^12"
+            },
+            "require-dev": {
+                "drupal/search_api": "*",
+                "drupal/verf": "*"
             },
             "type": "drupal-module",
             "extra": {
+                "branch-alias": {
+                    "dev-4.0.x": "4.0.x-dev"
+                },
                 "drupal": {
-                    "version": "3.0.3",
-                    "datestamp": "1719744192",
+                    "version": "4.0.0-beta1+1-dev",
+                    "datestamp": "1797079879",
                     "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
+                        "status": "not-covered",
+                        "message": "Dev releases are not covered by Drupal security advisories."
                     }
                 }
             },
@@ -5466,8 +5466,7 @@
             "support": {
                 "source": "http://cgit.drupalcode.org/selective_better_exposed_filters",
                 "issues": "https://www.drupal.org/project/issues/selective_better_exposed_filters"
-            },
-            "published-time": "2024-06-30T10:43:06+00:00"
+            }
         },
         {
             "name": "drupal/svg_image",
@@ -13543,7 +13542,8 @@
     "stability-flags": {
         "drupal/ai_search": 15,
         "drupal/ai_vdb_provider_postgres": 15,
-        "drupal/field_validation": 5
+        "drupal/field_validation": 5,
+        "drupal/selective_better_exposed_filters": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
